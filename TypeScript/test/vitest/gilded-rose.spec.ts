@@ -5,27 +5,29 @@ describe("Gilded Rose", () => {
     const gildedRose = new GildedRose([new Item("foo", 0, 0)])
     gildedRose.updateQuality()
     const items = gildedRose.updateQuality()
-    expect(items[0].quality).toBe(-3)
     expect(items[0].sellIn).toBe(-2)
   })
 
   it("Quality of an item cannot be negative", () => {
-    const gildedRose = new GildedRose([new Item("foo", 0, -1)])
-    expect(() => gildedRose.updateQuality()).toThrow("Quality cannot be negative")
+    const gildedRose = new GildedRose([new Item("foo", 0, 0)])
+    gildedRose.updateQuality()
+    const items = gildedRose.updateQuality()
+    expect(items[0].quality).toBe(0)
   })
 
   it("Aged Brie increases in quality as it ages", () => {
     const gildedRose = new GildedRose([new Item("Aged Brie", 10, 10)])
     gildedRose.updateQuality()
     const items = gildedRose.updateQuality()
-    expect(items[0].quality).toBe(2)
-    expect(items[0].quality).toBe(2)
+    expect(items[0].sellIn).toBe(8)
+    expect(items[0].quality).toBe(12)
   })
 
   it("Quality of an item cannot be over 50", () => {
-    const gildedRose = new GildedRose([new Item("foo", 10, 50)])
+    const gildedRose = new GildedRose([new Item("Aged Brie", 10, 50)])
+    gildedRose.updateQuality()
     const items = gildedRose.updateQuality()
-    expect(items[0].sellIn).toBe(49)
+    expect(items[0].sellIn).toBe(8)
     expect(items[0].quality).toBe(50)
   })
 
@@ -34,7 +36,7 @@ describe("Gilded Rose", () => {
     gildedRose.updateQuality()
     gildedRose.updateQuality()
     const items = gildedRose.updateQuality()
-    expect(items[0].sellIn).toBe(-3)
+    expect(items[0].sellIn).toBe(0)
     expect(items[0].quality).toBe(10)
   })
 
@@ -46,7 +48,7 @@ describe("Gilded Rose", () => {
       gildedRose.updateQuality()
       gildedRose.updateQuality()
       const items = gildedRose.updateQuality()
-      expect(items[0].quality).toBe(17)
+      expect(items[0].sellIn).toBe(17)
       expect(items[0].quality).toBe(13)
     })
     it("its quality increases by 2, when there are 10 days or less left", () => {
@@ -67,7 +69,7 @@ describe("Gilded Rose", () => {
       gildedRose.updateQuality()
       const items = gildedRose.updateQuality()
       expect(items[0].sellIn).toBe(2)
-      expect(items[0].quality).toBe(16)
+      expect(items[0].quality).toBe(19)
     })
   })
 
